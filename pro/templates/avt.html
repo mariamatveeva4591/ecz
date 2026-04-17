@@ -1,0 +1,43 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Авторизация</title>
+    <style>
+        header {
+            background: blue;
+            color: white;
+            display: flex;
+            space-between: justify-content;
+            align-items: center;
+        }
+        img {
+            width: 50px;
+            height: 50px;
+            margin: 10px 10px;
+        }
+
+    </style>
+</head>
+<body>
+    <header>
+        <img src="{% static 'logo.png'%}" alt="q">
+        <label>Компания</label>
+    </header>
+    <br><label>Авторизация</label><br>
+    {% if error %}
+    {{ error }}
+    {% endif %}
+    <div style="margin-top: 15px;">
+        <form method="post">
+            {% csrf_token %}
+            <input type="text" name="username" placeholder="Логин">
+            <input type="password" name="password" placeholder="Пароль">
+            <button type="submit">Войти</button>
+        </form>
+        <a href="{% url 'main_view'%}">Войти без регистрации</a>
+    </div>
+
+</body>
+</html>

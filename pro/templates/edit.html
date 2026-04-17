@@ -1,0 +1,69 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Редактирование сотрудника</title>
+    <style>
+            header {
+                background: blue;
+                color: white;
+                display: flex;
+                space-between: justify-content;
+                align-items: center;
+            }
+            img {
+                width: 50px;
+                height: 50px;
+                margin: 10px 10px;
+            }
+        </style>
+</head>
+<body>
+    <header>
+        <img src="{% static 'logo.png'%}" alt="q">
+        <label>Компания. Редактирование</label>
+        <a href="{% url 'main_view'%}" style="margin-left: 1520px; color:white;">Выйти</a>
+    </header>
+    <form method="post">
+        <p>
+            <label>Фио сотрудника</label>
+            <input type="text" name="employee_fio" value="{{ employee_fio.id }}" required>
+        </p>
+        <p>
+            <label>Серия паспорта</label>
+            <input name="passport_series" value="{{ employee_fio.id }}" required>
+        </p>
+        <p>
+            <label>Номер паспорта</label>
+            <input name="passport_number" value="{{ employee_fio.id }}" required>
+        </p>
+        <p>
+            <label>Адрес проживания</label>
+            <input name="address" value="{{ employee_fio.id }}" required>
+        </p>
+        <p>
+            <label>Компания</label>
+            <select name="company" required>
+                {% if company in companys %}
+                <option value="{{ company.id }}" {% if employee.company.id == company.id %} selected {% endif %}>{{ company.name }}</option>
+                {% endif %}
+            </select>
+        </p>
+        <p>
+            <label>Должность</label>
+            <select name="company" required>
+                {% if position in positions %}
+                <option value="{{ employee.id }}" {% if employee.position.id == position.id %} selected {% endif %}>{{ position.title }}</option>
+                {% endif %}
+            </select>
+        </p>
+        <p>
+            <label>Адрес проживания</label>
+            <input name="address" value="{{ employee_fio.id }}" required>
+        </p>
+        <input type="submit" value="Сохранить">
+        <a href="{% url 'main_view'%}">Отмена</a>
+    </form>
+</body>
+</html>
